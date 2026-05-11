@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Sistema Web</title>
+
+<style>
+
+body{
+    font-family: Arial;
+    background:#f2f2f2;
+    margin:0;
+    padding:0;
+}
+
+header{
+    background:#0d6efd;
+    color:white;
+    padding:20px;
+    text-align:center;
+}
+
+.container{
+    width:90%;
+    max-width:500px;
+    background:white;
+    margin:40px auto;
+    padding:30px;
+    border-radius:10px;
+    box-shadow:0px 0px 10px rgba(0,0,0,0.2);
+}
+
+input{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#0d6efd;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#0b5ed7;
+}
+
+table{
+    width:100%;
+    margin-top:20px;
+    border-collapse:collapse;
+}
+
+table th,
+table td{
+    border:1px solid #ccc;
+    padding:10px;
+    text-align:center;
+}
+
+table th{
+    background:#0d6efd;
+    color:white;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Mini Sistema Web</h1>
+</header>
+
+<div class="container">
+
+    <h2>Registro de Usuarios</h2>
+
+    <input type="text" id="nombre" placeholder="Nombre">
+    <input type="email" id="correo" placeholder="Correo">
+
+    <button onclick="guardarUsuario()">
+        Guardar Usuario
+    </button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Correo</th>
+            </tr>
+        </thead>
+
+        <tbody id="tablaUsuarios">
+
+        </tbody>
+    </table>
+
+</div>
+
+<script>
+
+function guardarUsuario(){
+
+    let nombre = document.getElementById("nombre").value;
+    let correo = document.getElementById("correo").value;
+
+    if(nombre == "" || correo == ""){
+        alert("Complete todos los campos");
+        return;
+    }
+
+    let tabla = document.getElementById("tablaUsuarios");
+
+    tabla.innerHTML += `
+        <tr>
+            <td>${nombre}</td>
+            <td>${correo}</td>
+        </tr>
+    `;
+
+    document.getElementById("nombre").value = "";
+    document.getElementById("correo").value = "";
+
+    alert("Usuario guardado correctamente");
+
+}
+
+</script>
+
+</body>
+</html>
